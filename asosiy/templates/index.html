@@ -1,0 +1,27 @@
+<form method="get">
+    <input type="text" name="q" value="{{ q }}" placeholder="Qidiruv...">
+    <button type="submit">Qidirish</button>
+</form>
+
+<br>
+Asosiy sahifa
+<br>
+<a href="{% url 'register' %}">Register</a>
+<br>
+<a href="{% url 'login' %}">Login</a>
+<br>
+<a href="{% url 'karzinkanikorish' %}">karzinkanikorish</a>
+
+{% for maxsulot in maxsulotlar %}
+<div>
+    <img width="120" src="{{ maxsulot.image.url }}">
+    <br>
+    {{ maxsulot.nomi }}
+    <br>
+    {{ maxsulot.haqida }}
+    <br>
+    {{ maxsulot.narxi }}
+    <br>
+    <a href="{% url 'karzinkagaqoshish' kiyim_id=maxsulot.id %}">Karzinkaga qoshish</a>
+</div>
+{% endfor %}

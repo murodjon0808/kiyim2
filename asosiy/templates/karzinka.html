@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<h1>
+    Karzinka
+    <a href="{% url 'home' %}">Asosiy menu</a>
+</h1>
+
+{% for cart in karzinkalar %}
+<div>
+    maxsulot:{{cart.mahsulot.nomi}}
+    <br>
+    maxsulot narxi:{{cart.koylak.narxi}}
+    <br>
+    nechta:{{cart.soni}}
+    <br>
+    <a href="{% url 'deletecartitem' kiyim_id=cart.id %}">O'chirish</a>
+
+</div>
+{% endfor %}
+<br>
+<a href="{% url 'addorder' %}">Buyurtma berish</a>
+
+</body>
+</html>

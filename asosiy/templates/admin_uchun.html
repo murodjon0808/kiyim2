@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+
+{% for admin in admin_uchun %}
+<h5>egasi:{{admin.egasi.username}}</h5>
+
+{% endfor %}
+
+<a href="{% url 'home' %}">orqaga</a>
+</body>
+</html>
